@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Job Post Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔍 Fake Job Post Detector</h1>
+            <p class="subtitle">Instantly detect fraudulent job postings using AI</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Analyze a Job Posting</h2>
+                <form id="predictionForm">
+                    <label for="jobDescription">Paste job description here:</label>
+                    <textarea 
+                        id="jobDescription" 
+                        placeholder="Enter the job description, requirements, benefits, etc..." 
+                        rows="8"
+                        required
+                    ></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span> / 10000 characters
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Analyze</button>
+                        <button type="reset" class="btn btn-secondary">Clear</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing job posting...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <h2>Analysis Results</h2>
+                
+                <!-- Result Card -->
+                <div id="resultCard" class="result-card">
+                    <div class="result-header">
+                        <div class="result-icon" id="resultIcon"></div>
+                        <div class="result-info">
+                            <h3 id="classification"></h3>
+                            <p id="confidence"></p>
+                        </div>
+                    </div>
+
+                    <!-- Warning for low confidence -->
+                    <div id="warningBox" class="warning-box" style="display: none;">
+                        ⚠️ Low confidence result. Please verify independently.
+                    </div>
+
+                    <!-- Processing Time -->
+                    <p class="processing-time">
+                        Processing time: <span id="processingTime">0</span>s
+                    </p>
+                </div>
+
+                <!-- Flag Section -->
+                <div class="flag-section">
+                    <h3>Do you want to flag this post?</h3>
+                    <button id="flagButton" class="btn btn-warning">Flag as Suspicious</button>
+                    
+                    <!-- Flag Form (hidden initially) -->
+                    <form id="flagForm" style="display: none; margin-top: 20px;">
+                        <label for="flagReason">Reason for flagging:</label>
+                        <select id="flagReason" required>
+                            <option value="">-- Select reason --</option>
+                            <option value="suspicious_language">Suspicious language</option>
+                            <option value="requests_payment">Requests upfront payment</option>
+                            <option value="personal_info">Requests personal info</option>
+                            <option value="too_good_true">Sounds too good to be true</option>
+                            <option value="other">Other</option>
+                        </select>
+
+                        <label for="flagComment">Additional comment (optional):</label>
+                        <textarea 
+                            id="flagComment" 
+                            placeholder="Tell us more about why you think this is suspicious..."
+                            rows="4"
+                        ></textarea>
+
+                        <label for="flagEmail">Your email (optional):</label>
+                        <input 
+                            type="email" 
+                            id="flagEmail" 
+                            placeholder="your-email@example.com"
+                        >
+
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-danger">Submit Flag</button>
+                            <button type="button" id="cancelFlagButton" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Example Section -->
+            <section class="example-section">
+                <h2>Try an Example</h2>
+                <button id="exampleButton" class="btn btn-info">Load Example Fake Job</button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Fake Job Detection System. Helping you stay safe online.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

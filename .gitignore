@@ -1,0 +1,9 @@
+processed_data/
+*.npy
+*.h5
+*.pkl
+*.csv
+__pycache__/
+venv/
+# Jupyter
+.ipynb_checkpoints/
